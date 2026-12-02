@@ -19,12 +19,12 @@ Proyecto de Ingeniería en Robótica y Sistemas Digitales, Tecnológico de Monte
 
 ## Hardware
 
-- ESP32 DevKit (38 pines)
-- Sensor MPU6050 (GY-521): acelerómetro ±16 g y giroscopio ±1000 °/s
+- ESP32 DevKit 
+- Sensor MPU6050  acelerómetro ±16 g y giroscopio ±1000 °/s
 - Protoboard y jumpers
-- Caja de madera con tapa de MDF y cinta para sujetarla al pecho
+- Caja de madera con tapa  y cinta para sujetarla al pecho
 - Power bank y cable USB
-- Laptop con Arduino IDE y Mosquitto (para MQTT)
+- Laptop con Arduino IDE y Mosquitto para MQTT
 
 | MPU6050 | ESP32 |
 | --- | --- |
@@ -37,7 +37,7 @@ Proyecto de Ingeniería en Robótica y Sistemas Digitales, Tecnológico de Monte
 
 1. Instalar en Arduino IDE las librerías **Adafruit MPU6050**, **Adafruit Unified Sensor** y **PubSubClient**.
 2. Abrir `proyecto_dummy/proyecto_dummy.ino`.
-3. (Opcional, solo para MQTT) Cambiar `WIFI_CASA`, `PASS_CASA` y `MQTT_SERVER` por tu red y la IP de la computadora con Mosquitto.
+3. Opcional, solo para MQTT Cambiar `WIFI_CASA`, `PASS_CASA` y `MQTT_SERVER` por tu red y la IP de la computadora con Mosquitto.
 4. Subir el código a la ESP32.
 5. Conectarse a la red WiFi **Dummy-ESP32** (contraseña `dummy1234`) y abrir **http://192.168.4.1**.
 6. Con el sensor plano y quieto, presionar **Calibrar**.
@@ -46,7 +46,7 @@ Proyecto de Ingeniería en Robótica y Sistemas Digitales, Tecnológico de Monte
 
 - **Lecturas** en tiempo real de aceleración y giro.
 - **Último movimiento** detectado e historial con la hora.
-- **Inclinación del torso** (lado y adelante/atrás).
+- **Inclinación del torso** lado y adelante/atrás.
 - **Gráfica** de los últimos 10 s.
 - **Captura rápida**: graba 1500 lecturas y las descarga como CSV.
 - **Último impacto**: fuerza estimada con F = m·a en la persona y en la caja.
@@ -55,7 +55,7 @@ Proyecto de Ingeniería en Robótica y Sistemas Digitales, Tecnológico de Monte
 
 1. Espera hasta que la aceleración pase de 0.5 g o el giro pase de 120 °/s.
 2. Observa el movimiento durante 0.8 s y guarda los valores más altos.
-3. Aplica las reglas (versión 3, la cargada en el código):
+3. Aplica las reglas versión 3, la cargada en el código:
 
 ```cpp
 if (fDyn > 8 || fJerk > 2) return "GOLPE";       // aceleración muy fuerte o repentina

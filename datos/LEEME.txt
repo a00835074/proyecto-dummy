@@ -1,0 +1,1 @@
+Capturas rápidas de 1500 muestras (t_ms, ax, ay, az, gx, gy, gz)
